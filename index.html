@@ -1,1 +1,141 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAKKY AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:white;
+min-height:100vh;
+}
+header{
+padding:20px;
+display:flex;
+align-items:center;
+gap:12px;
+border-bottom:1px solid #26314a;
+}
+.logo{
+background:linear-gradient(135deg,#7c5cff,#00c8ff);
+padding:12px;
+border-radius:14px;
+font-weight:bold;
+}
+header h2{margin:0}
+header small{color:#9caac4}
+main{
+max-width:750px;
+margin:auto;
+padding:25px 18px;
+}
+.welcome{text-align:center;margin:45px 0 30px}
+.welcome h1{font-size:34px}
+.welcome p{color:#aab5ce}
+.messages{
+min-height:250px;
+display:flex;
+flex-direction:column;
+gap:14px;
+padding-bottom:20px;
+}
+.msg{
+padding:14px 17px;
+border-radius:16px;
+max-width:85%;
+line-height:1.5;
+white-space:pre-wrap;
+}
+.bot{background:#19243c;align-self:flex-start}
+.user{background:#6653ed;align-self:flex-end}
+.input-area{
+display:flex;
+gap:10px;
+background:#172139;
+padding:10px;
+border:1px solid #35415e;
+border-radius:18px;
+position:sticky;
+bottom:10px;
+}
+input{
+flex:1;
+min-width:0;
+background:transparent;
+border:0;
+outline:0;
+color:white;
+font-size:16px;
+padding:10px;
+}
+button{
+border:0;
+background:#725cff;
+color:white;
+padding:13px 19px;
+border-radius:13px;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#5540d9}
+.note{
+text-align:center;
+font-size:12px;
+color:#8996b0;
+margin-top:16px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Z</div>
+<div>
+<h2>ZAKKY AI</h2>
+<small>Your smart AI assistant</small>
+</div>
+</header>
+<main>
+<div class="welcome">
+<h1>Hey! I'm Zakky ✨</h1>
+<p>Your smart assistant. What would you like to explore today?</p>
+</div>
+<div class="messages" id="messages">
+<div class="msg bot">Hello! Welcome to ZAKKY AI. How can I help you today?</div>
+</div>
+<div class="input-area">
+<input id="question" placeholder="Ask Zakky anything..." />
+<button onclick="sendMessage()">Send</button>
+</div>
+<div class="note">ZAKKY AI • Demo version</div>
+</main>
+<script>
+function sendMessage(){
+const input=document.getElementById("question");
+const messages=document.getElementById("messages");
+const q=input.value.trim();
+if(!q)return;
+
+const user=document.createElement("div");
+user.className="msg user";
+user.textContent=q;
+messages.appendChild(user);
+input.value="";
+
+const bot=document.createElement("div");
+bot.className="msg bot";
+bot.textContent="Thanks for asking! I'm currently a demo version of Zakky. My full AI connection is coming soon!";
+messages.appendChild(bot);
+messages.scrollIntoView({behavior:"smooth",block:"end"});
+}
+document.getElementById("question").addEventListener("keydown",function(e){
+if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
+
